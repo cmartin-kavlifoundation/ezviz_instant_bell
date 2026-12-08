@@ -59,7 +59,7 @@ class DeviceApi:
         try:
             devices = client.load_devices(refresh=True)
             if isinstance(devices, dict):
-            cam_status = devices.get(serial) or {}
+                cam_status = devices.get(serial) or {}
         except Exception as err:
             _LOGGER.debug("load_devices failed for %s: %s", serial, err)
         data = state.base_status(cam_status)
